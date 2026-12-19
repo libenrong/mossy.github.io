@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#050000">
 <title>†</title>
+<link rel="preload" as="image" href="resource/cult/opt/ghost2.webp" type="image/webp">
+<link rel="preload" as="image" href="resource/cult/opt/panorama.webp" type="image/webp">
 <style>
 /* ============================================================
    邪典 · 教堂 · 无互动（仅首屏「点击进入」用于解锁音频）
@@ -32,7 +34,7 @@ audio{display:none;}
 }
 #gate::before{
   content:"";position:absolute;inset:-10%;
-  background:url(resource/ghost2.jpg) center 42%/cover no-repeat;
+  background:url(resource/cult/opt/ghost2.webp) center 42%/cover no-repeat;
   filter:grayscale(1) contrast(1.55) brightness(.82) sepia(1) hue-rotate(-38deg) saturate(6.5);
   opacity:.85;animation:gateEye 16s ease-in-out infinite alternate;
 }
@@ -76,7 +78,7 @@ body.entered .scene{animation:invertCycle 15s steps(1,end) infinite;}
 /* 远景：雪夜教堂 */
 .panorama{
   position:absolute;inset:-4%;
-  background:url(resource/特色建筑.webp) center 42%/cover no-repeat;
+  background:url(resource/cult/opt/panorama.webp) center 42%/cover no-repeat;
   filter:grayscale(1) contrast(1.75) brightness(.42) sepia(1) hue-rotate(-40deg) saturate(7.5);
   opacity:.62;animation:panDrift 42s ease-in-out infinite alternate;
 }
@@ -693,24 +695,24 @@ body.entered .corner.has-text{visibility:visible;}
   <div class="rose">
     <div class="rays"></div>
     <div class="halo"></div>
-    <img src="resource/help/lunarA.png" alt="">
+    <img decoding="async" src="resource/cult/opt/rose.webp" alt="">
     <div class="lead"></div>
   </div>
 
   <!-- 拱顶之眼 -->
-  <div class="eye eye-left"><img src="resource/eye.webp" alt=""></div>
-  <div class="eye eye-right"><img src="resource/eye2.webp" alt=""></div>
+  <div class="eye eye-left"><img decoding="async" src="resource/cult/opt/eye1.webp" alt=""></div>
+  <div class="eye eye-right"><img decoding="async" src="resource/cult/opt/eye2.webp" alt=""></div>
 
   <!-- 侧墙彩绘玻璃：三景 -->
   <div class="windows windows-left">
-    <div class="lancet"><div class="lancet-inner"><img class="st-red" src="resource/美景1.webp" alt=""></div></div>
-    <div class="lancet"><div class="lancet-inner"><img class="st-amber" src="resource/美景2.webp" alt=""></div></div>
-    <div class="lancet"><div class="lancet-inner"><img class="st-blood" src="resource/美景3.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-red" src="resource/cult/opt/window1.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-amber" src="resource/cult/opt/window2.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-blood" src="resource/cult/opt/window3.webp" alt=""></div></div>
   </div>
   <div class="windows windows-right">
-    <div class="lancet"><div class="lancet-inner"><img class="st-blood" src="resource/美景3.webp" alt=""></div></div>
-    <div class="lancet"><div class="lancet-inner"><img class="st-amber" src="resource/美景2.webp" alt=""></div></div>
-    <div class="lancet"><div class="lancet-inner"><img class="st-red" src="resource/美景1.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-blood" src="resource/cult/opt/window3.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-amber" src="resource/cult/opt/window2.webp" alt=""></div></div>
+    <div class="lancet"><div class="lancet-inner"><img class="st-red" src="resource/cult/opt/window1.webp" alt=""></div></div>
   </div>
 
   <!-- 垂挂经幡 -->
@@ -720,13 +722,13 @@ body.entered .corner.has-text{visibility:visible;}
   <!-- 祭坛三联画 -->
   <div class="triptych">
     <div class="icon-wrap icon-left">
-      <div class="icon-frame"><div class="icon-inner"><img src="resource/ghost1.jpeg" alt=""></div></div>
+      <div class="icon-frame"><div class="icon-inner"><img decoding="async" src="resource/cult/opt/ghost1.webp" alt=""></div></div>
     </div>
     <div class="icon-wrap icon-center">
-      <div class="icon-frame"><div class="icon-inner"><img src="resource/ghost3.jpg" alt=""></div></div>
+      <div class="icon-frame"><div class="icon-inner"><img decoding="async" src="resource/cult/opt/ghost3.webp" alt=""></div></div>
     </div>
     <div class="icon-wrap icon-right">
-      <div class="icon-frame"><div class="icon-inner"><img src="resource/cult/missing.jpg" alt=""></div></div>
+      <div class="icon-frame"><div class="icon-inner"><img decoding="async" src="resource/cult/opt/missing.webp" alt=""></div></div>
     </div>
   </div>
 
@@ -735,23 +737,23 @@ body.entered .corner.has-text{visibility:visible;}
   <div class="altar-table"></div>
 
   <!-- 奠字花圈 -->
-  <div class="wreath"><img src="resource/cult/wreath.jpg" alt=""></div>
+  <div class="wreath"><img decoding="async" src="resource/cult/opt/wreath.webp" alt=""></div>
 
   <!-- 侧廊：窥视之眼 -->
-  <div class="peeker"><img src="resource/cult/eyes.jpg" alt=""></div>
+  <div class="peeker"><img decoding="async" src="resource/cult/eyes.jpg" alt=""></div>
 
   <!-- 侧廊：圣徒像 -->
   <div class="relic relic-gold">
-    <div class="relic-frame"><div class="relic-inner"><img src="resource/cult/saint_gold.jpg" alt=""></div></div>
+    <div class="relic-frame"><div class="relic-inner"><img decoding="async" src="resource/cult/opt/saint_gold.webp" alt=""></div></div>
   </div>
   <div class="relic relic-id">
-    <div class="relic-frame"><div class="relic-inner"><img src="resource/help/sunxiaochuan3.png" alt=""></div></div>
+    <div class="relic-frame"><div class="relic-inner"><img decoding="async" src="resource/cult/opt/sunxiao.webp" alt=""></div></div>
   </div>
   <div class="relic relic-baby">
-    <div class="relic-frame"><div class="relic-inner"><img src="resource/cult/saint_child.jpg" alt=""></div></div>
+    <div class="relic-frame"><div class="relic-inner"><img decoding="async" src="resource/cult/opt/saint_child.webp" alt=""></div></div>
   </div>
   <div class="relic relic-smile">
-    <div class="relic-frame"><div class="relic-inner"><img src="resource/cult/smile.jpg" alt=""></div></div>
+    <div class="relic-frame"><div class="relic-inner"><img decoding="async" src="resource/cult/opt/smile.webp" alt=""></div></div>
   </div>
 
   <!-- 吊炉 -->
@@ -912,7 +914,10 @@ body.entered .corner.has-text{visibility:visible;}
   <div class="red-scene red-b" id="redB"><p id="redBText"></p></div>
 </div>
 
-<audio id="bgm" src="resource/cult/bgm.mp3" loop preload="auto"></audio>
+<audio id="bgm" loop preload="none">
+  <source src="resource/cult/opt/bgm.webm" type="audio/webm; codecs=opus">
+  <source src="resource/cult/opt/bgm.m4a" type="audio/mp4">
+</audio>
 
 <script>
 (function () {
@@ -1170,6 +1175,12 @@ body.entered .corner.has-text{visibility:visible;}
     startPulse();
     scheduleRed();
   }
+
+  /* 页面首屏资源加载完后再悄悄预取音频，不和图片抢带宽 */
+  window.addEventListener('load', function () {
+    if (entered) return;
+    try { bgm.preload = 'auto'; bgm.load(); } catch (e) {}
+  });
 
   gate.addEventListener('pointerdown', enter);
   gate.addEventListener('click', enter);
