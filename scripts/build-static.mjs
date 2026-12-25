@@ -7,6 +7,7 @@
  *   /site/resource/       静态站相对引用的资源副本
  *   /resource/            共享资源，供 /psych.html、/cert.html 等根路径页面使用
  *   /psych.html /cert.html /tools.html /cult.html /docbomb.html
+ *   /shareholder.html /shareholder.css /shareholder.js   国民股东计划（讽刺互动页）
  *   /project.html /project.css /js/   英语学习页（拆分模块版，根目录为唯一来源）
  *   /docbomb/           拆弹笔记 DocBomb 的页面样式、题目引擎与图标资源
  *
@@ -63,7 +64,7 @@ console.log('[build-static] resource/ -> site/resource/')
 
 // 4) 共享工具页放到站根，与 tools.html 里的链接保持一致；
 //    ui.css 是工具区共享壳（设计 token + 顶栏），各工具页相对引用它。
-for (const file of ['psych.html', 'haunt.html', 'notice.html', 'cert.html', 'tools.html', 'cult.html', 'docbomb.html', 'ui.css']) {
+for (const file of ['psych.html', 'haunt.html', 'notice.html', 'cert.html', 'tools.html', 'cult.html', 'docbomb.html', 'shareholder.html', 'shareholder.css', 'shareholder.js', 'ui.css']) {
   copy(file, join(dist, file))
 }
 

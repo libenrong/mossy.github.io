@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b241f">
+<title>国民股东计划 — 给每个中国孩子一股</title>
+<meta name="description" content="国民股东计划：给每个中国孩子一股。点击领取，看看你分到的是什么。">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="shareholder.css">
+</head>
+<body>
+
+<!-- 矢量符号：不使用任何 Emoji 或位图图标 -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="icon-coin" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width=".8" opacity=".55"/>
+      <rect x="14.2" y="14.2" width="11.6" height="11.6" rx="1" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M20 2.5v6M20 31.5v6M2.5 20h6M31.5 20h6" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-down" viewBox="0 0 24 24">
+      <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="seal-share" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path id="sealShareTop" d="M 32 100 A 68 68 0 0 1 168 100" fill="none"/>
+      <text font-family="'Songti SC','STSong','SimSun',serif" font-size="18" font-weight="700" letter-spacing="3.5" fill="currentColor"><textPath href="#sealShareTop" startOffset="50%" text-anchor="middle">国民股东计划</textPath></text>
+      <path id="sealShareBottom" d="M 38 100 A 62 62 0 0 0 162 100" fill="none"/>
+      <text font-family="'Songti SC','STSong','SimSun',serif" font-size="11" font-weight="600" letter-spacing="2.4" fill="currentColor"><textPath href="#sealShareBottom" startOffset="50%" text-anchor="middle">计划专用章</textPath></text>
+      <circle cx="100" cy="66" r="3.2" fill="currentColor"/>
+      <text x="100" y="121" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="31" font-weight="800" letter-spacing="2" fill="currentColor">壹股</text>
+    </symbol>
+    <symbol id="seal-debt" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
+      <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path id="sealDebtTop" d="M 32 100 A 68 68 0 0 1 168 100" fill="none"/>
+      <text font-family="'Songti SC','STSong','SimSun',serif" font-size="18" font-weight="700" letter-spacing="3.5" fill="currentColor"><textPath href="#sealDebtTop" startOffset="50%" text-anchor="middle">国民股东计划</textPath></text>
+      <path id="sealDebtBottom" d="M 38 100 A 62 62 0 0 0 162 100" fill="none"/>
+      <text font-family="'Songti SC','STSong','SimSun',serif" font-size="9.5" font-weight="600" letter-spacing="1.8" fill="currentColor"><textPath href="#sealDebtBottom" startOffset="50%" text-anchor="middle">人均分担专用章</textPath></text>
+      <rect x="96" y="78" width="8" height="8" transform="rotate(45 100 82)" fill="currentColor"/>
+      <text x="100" y="116" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="25" font-weight="800" letter-spacing="2" fill="currentColor">负债</text>
+      <text x="100" y="140" text-anchor="middle" font-family="'Songti SC','STSong','SimSun',serif" font-size="25" font-weight="800" letter-spacing="2" fill="currentColor">确认</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="page">
+
+  <!-- 顶栏 -->
+  <nav class="nav" id="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="国民股东计划首页">
+      <svg class="brand-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg>
+      <span class="brand-text"><b>国民股东计划</b><i>EVERY CHILD A SHAREHOLDER</i></span>
+    </a>
+    <div class="nav-links" aria-label="页面导航">
+      <a href="#plan">计划概要</a>
+      <a href="#process">领取流程</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <button class="nav-cta" type="button" data-claim>
+      <span data-cta-label>领取那一股</span>
+      <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+    </button>
+  </nav>
+
+  <main id="top">
+
+    <!-- 首屏：诱饵 -->
+    <header class="hero">
+      <div class="hero-watermark" aria-hidden="true">股</div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2026 年度 · 面向全体中国儿童</p>
+          <h1><span class="h1-line">每个中国孩子，</span><span class="h1-line">都该有<span class="hero-hl">一股</span>。</span></h1>
+          <p class="hero-lead">不用开户，不用验资，不用监护人签字。<br>只要他是中国孩子，这一股，今天到账。</p>
+          <div class="hero-cta">
+            <button class="btn btn-gold btn-lg" type="button" data-claim>
+              <span data-cta-label>领取我的那一股</span>
+              <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </button>
+            <a class="text-link" href="#plan">先看看分配规则<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-down"/></svg></a>
+          </div>
+          <p class="hero-micro">一人一股 · 不设门槛 · 0 元领取</p>
+          <p class="hero-satire">本页面为讽刺性互动作品，不是真实派股活动。</p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="cert-tilt" id="certTilt">
+            <button class="cert cert--hero" id="heroCert" type="button" data-claim aria-label="领取我的那一股：打开持股凭证">
+              <span class="cert-face cert-front">
+                <span class="cert-stub" aria-hidden="true">持有人留存 · 非卖品 · 持有人留存 · 非卖品</span>
+                <span class="cf-brand"><svg class="cf-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg><span>国民股东计划</span></span>
+                <span class="cf-no">No. <b data-serial>EG-00000000-0000</b></span>
+                <span class="cf-rosette" data-rosette aria-hidden="true"></span>
+                <span class="cf-kicker">SHARE CERTIFICATE · 股权证明</span>
+                <span class="cf-title">持股凭证</span>
+                <span class="cf-units">壹股</span>
+                <span class="cf-unit-sub">ONE SHARE · 一人一份</span>
+                <span class="cf-fields">
+                  <span class="cf-field"><i>持有人</i><b>全体中国孩子</b></span>
+                  <span class="cf-field"><i>覆盖对象</i><b>0–15 岁儿童</b></span>
+                  <span class="cf-field"><i>标的</i><b>领取后揭晓</b></span>
+                </span>
+                <span class="cf-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#seal-share"/></svg></span>
+                <span class="cf-fine">本凭证由国民股东计划签发 · 不构成任何要约或承诺</span>
+              </span>
+            </button>
+          </div>
+          <p class="hero-cert-note"><span>股权证明书</span><span>编号以领取时为准</span></p>
+        </div>
+      </div>
+      <div class="hero-floor" aria-hidden="true"></div>
+    </header>
+
+    <!-- 数据条 -->
+    <section class="facts" aria-label="计划数据">
+      <div class="facts-inner">
+        <div class="fact"><b>2.3015 亿</b><span>计划覆盖儿童（0–15 岁）</span></div>
+        <div class="fact"><b>1 股</b><span>每个孩子获赠</span></div>
+        <div class="fact"><b><em>0</em> 元</b><span>开户 · 验资 · 手续费</span></div>
+        <div class="fact"><b>长期</b><span>持有期限</span></div>
+      </div>
+    </section>
+
+    <!-- 01 计划概要 -->
+    <section class="paper section" id="plan">
+      <div class="wrap plan-grid">
+        <header class="plan-head" data-reveal>
+          <p class="eyebrow"><span>01</span>计划概要</p>
+          <h2>不看户籍，不看成绩，<br>只看你是不是个<span class="ink-red nowrap">孩子</span>。</h2>
+          <p class="section-lead">「国民股东计划」面向 0–15 岁中国儿童，不设户籍、不设成绩、不设起跑线。只要你是中国孩子，就自动获得一股。我们相信，拥有资产这件事，应当从娃娃抓起。</p>
+          <p class="plan-sign">—— 国民股东计划发起人（虚构）</p>
+        </header>
+
+        <div class="plan-cards">
+          <article class="plan-card" data-reveal style="--d:0ms">
+            <span class="plan-no">01</span><span class="plan-watermark" aria-hidden="true">壹</span>
+            <h3>零门槛</h3>
+            <p>不需要证券账户，不需要监护人陪同，不需要风险测评。出生，就是唯一的资格证明。</p>
+          </article>
+          <article class="plan-card" data-reveal style="--d:90ms">
+            <span class="plan-no">02</span><span class="plan-watermark" aria-hidden="true">贰</span>
+            <h3>全覆盖</h3>
+            <p>从漠河到三沙，从城市到乡村，0–15 岁儿童一人一股，一个不落。</p>
+          </article>
+          <article class="plan-card" data-reveal style="--d:180ms">
+            <span class="plan-no">03</span><span class="plan-watermark" aria-hidden="true">叁</span>
+            <h3>零成本</h3>
+            <p>不收开户费，不收管理费，不收印花税。领取全程不花你一分钱，也不花孩子一分钱。</p>
+          </article>
+          <article class="plan-card" data-reveal style="--d:270ms">
+            <span class="plan-no">04</span><span class="plan-watermark" aria-hidden="true">肆</span>
+            <h3>长期主义</h3>
+            <p>不设锁定期，不设解禁日。一旦到账，这份份额将陪伴孩子很久、很久。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 引言带 -->
+    <section class="quote-band" aria-label="计划寄语">
+      <div class="wrap quote-inner" data-reveal>
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>每一个孩子，<br>都值得拥有一份<span class="nowrap">自己的资产。</span></blockquote>
+        <p class="quote-sub">如果这份资产暂时不够体面，我们就把它包装得体面一点。</p>
+        <p class="quote-by">—— 国民股东计划发起人</p>
+      </div>
+    </section>
+
+    <!-- 02 领取流程 -->
+    <section class="process section" id="process">
+      <div class="wrap">
+        <header class="process-head" data-reveal>
+          <div>
+            <p class="eyebrow"><span>02</span>领取流程</p>
+            <h2>三步到账，<br>比落户快一点。</h2>
+          </div>
+          <p class="section-lead">不排队，不预约，不审核材料。你只需要点一下，剩下的交给算术。</p>
+        </header>
+
+        <ol class="steps">
+          <li class="step" data-reveal style="--d:0ms">
+            <span class="step-no">01</span>
+            <h3>点击领取</h3>
+            <p>点击「领取我的那一股」，无需填写任何资料，也无需上传任何证件。</p>
+          </li>
+          <li class="step" data-reveal style="--d:110ms">
+            <span class="step-no">02</span>
+            <h3>资格核验</h3>
+            <p>确认你曾经是孩子，或者现在仍然是。不需要户口本，我们选择相信你。</p>
+          </li>
+          <li class="step" data-reveal style="--d:220ms">
+            <span class="step-no">03</span>
+            <h3>份额到账</h3>
+            <p>系统按全国人口计算你的份额，并当场出具一份属于你的确认书。</p>
+          </li>
+        </ol>
+
+        <div class="process-cta" data-reveal>
+          <button class="btn btn-gold btn-lg" type="button" data-claim>
+            <span data-cta-label>领取我的那一股</span>
+            <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </button>
+          <p>全程约 5 秒 · 不需要注册 · 不需要花钱</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 常见问题 -->
+    <section class="paper section faq" id="faq">
+      <div class="wrap faq-grid">
+        <header class="faq-head" data-reveal>
+          <p class="eyebrow"><span>03</span>常见问题</p>
+          <h2>领取之前，<br>你可能想问。</h2>
+          <p class="section-lead">如果没有你想问的，说明你已经开始起疑了。</p>
+        </header>
+
+        <div class="faq-list" data-reveal>
+          <details name="faq" open>
+            <summary><span>真的完全免费吗？</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>真的。开户、核验、领取、出证，全程 0 元。我们只负责把它发到你手里，不负责它到底值多少钱。</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>可以替孩子领吗？</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>可以。已经长大的孩子，也欢迎替自己领一份——毕竟每个人都曾经是孩子。</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>这一股可以卖吗？</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>领取后你会收到一份确认书，里面会说明它到底是什么。可以先剧透一句：它没有报价。</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>为什么是每个孩子？</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>因为孩子还没有学会问：「这东西到底是不是我的？」</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>这到底是什么？</span><i aria-hidden="true"></i></summary>
+            <div class="faq-a"><p>一个讽刺性的互动页面。领取后你会看到完整的计算过程、数据口径和来源；它不是真实的派股活动，也不构成任何投资建议。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="wrap footer-top">
+      <div class="footer-brand">
+        <div class="brand footer-logo">
+          <svg class="brand-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg>
+          <span class="brand-text"><b>国民股东计划</b><i>EVERY CHILD A SHAREHOLDER</i></span>
+        </div>
+        <p class="footer-slogan">给每个中国孩子一股。<br>至于这一股是什么，领取后才知道。</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-label">数据来源</p>
+        <a href="https://www.hkexnews.hk/listedco/listconews/sehk/2023/0827/2023082700150_c.pdf" target="_blank" rel="noopener noreferrer">中国恒大 · 2023 年中期业绩公告</a>
+        <a href="https://www.stats.gov.cn/xxgk/sjfb/tjgb2020/202602/t20260228_1962662.html" target="_blank" rel="noopener noreferrer">国家统计局 · 2025 年统计公报</a>
+        <a href="https://evergrandeliquidation.com/wp-content/uploads/2026/10/261022-China-Evergrande-Group-In-Liquidation-Second-Progress-Report.pdf" target="_blank" rel="noopener noreferrer">恒大清盘人 · 第二份进展报告</a>
+      </div>
+
+      <div class="footer-col footer-note">
+        <p class="footer-label">声明</p>
+        <p>本页面是讽刺性互动作品，不是真实派股、募资或金融产品，也不构成法律、财务或投资建议。页面中的负债与人口数据来自公开披露，计算结果只是算术演示，不代表任何个人负有偿还义务。</p>
+        <button class="link-btn" id="resetClaim" type="button" hidden>清除领取记录，重新体验</button>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 国民股东计划 · 一个玩笑</span>
+      <span>SATIRE, NOT A SECURITIES OFFERING</span>
+    </div>
+  </footer>
+
+  <!-- 已领取后的悬浮条 -->
+  <button class="claim-dock" id="claimDock" type="button" aria-label="查看我的负债凭证" aria-hidden="true" tabindex="-1">
+    <span class="dock-label">我的负债</span>
+    <b id="dockAmount">¥1,699.92</b>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <span class="dock-cta">查看凭证<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"/></svg></span>
+  </button>
+
+</div><!-- /#page -->
+
+<!-- 领取浮层：核验 → 计算 → 揭晓 -->
+<section class="claim" id="claim" role="dialog" aria-modal="true" aria-labelledby="claimTitle" aria-hidden="true">
+  <header class="claim-top">
+    <div class="claim-brand">
+      <svg class="brand-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg>
+      <span>国民股东计划<small>领取柜台</small></span>
+    </div>
+    <div class="claim-progress" aria-hidden="true">
+      <span class="p-step is-active" data-step="1"><b>01</b><span>资格核验</span></span>
+      <span class="p-step" data-step="2"><b>02</b><span>份额计算</span></span>
+      <span class="p-step" data-step="3"><b>03</b><span>领取结果</span></span>
+    </div>
+    <div class="claim-top-actions">
+      <button class="claim-skip" id="skipFlow" type="button">跳过演示</button>
+      <button class="claim-close" id="claimClose" type="button" aria-label="返回首页">
+        <span>返回</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="claim-scroll" id="claimScroll">
+    <div class="claim-grid">
+      <div class="claim-left">
+        <div class="claim-heading">
+          <p class="eyebrow" id="claimEyebrow"><span>01</span>资格核验</p>
+          <h2 id="claimTitle">正在确认，<br>你是不是个孩子。</h2>
+          <p class="claim-lead" id="claimLead">不需要户口本，不需要出生证明。你说你是，我们原则上相信。</p>
+        </div>
+
+        <div class="cert cert--claim" id="claimCert">
+          <span class="scan" aria-hidden="true"></span>
+          <div class="cert-flip">
+            <div class="cert-face cert-front">
+              <span class="cert-stub" aria-hidden="true">持有人留存 · 非卖品 · 持有人留存 · 非卖品</span>
+              <span class="cf-brand"><svg class="cf-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg><span>国民股东计划</span></span>
+              <span class="cf-no">No. <b data-serial>EG-00000000-0000</b></span>
+              <span class="cf-rosette" data-rosette aria-hidden="true"></span>
+              <span class="cf-kicker">SHARE CERTIFICATE · 股权证明</span>
+              <span class="cf-title">持股凭证</span>
+              <span class="cf-units">壹股</span>
+              <span class="cf-unit-sub">ONE SHARE · 一人一份</span>
+              <span class="cf-fields">
+                <span class="cf-field"><i>持有人</i><b>全体中国孩子</b></span>
+                <span class="cf-field"><i>覆盖对象</i><b>0–15 岁儿童</b></span>
+                <span class="cf-field"><i>标的</i><b>领取后揭晓</b></span>
+              </span>
+              <span class="cf-seal" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#seal-share"/></svg></span>
+              <span class="cf-fine">本凭证由国民股东计划签发 · 不构成任何要约或承诺</span>
+            </div>
+
+            <div class="cert-face cert-back">
+              <span class="cert-stub" aria-hidden="true">负债确认 · 非债权凭证 · 负债确认 · 非债权凭证</span>
+              <span class="cf-brand"><svg class="cf-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg><span>国民股东计划</span></span>
+              <span class="cf-no">No. <b data-serial>EG-00000000-0000</b></span>
+              <span class="cf-rosette cf-rosette--red" data-rosette aria-hidden="true"></span>
+              <span class="cf-kicker">DEBT CONFIRMATION · 负债确认</span>
+              <span class="cf-title">负债确认书</span>
+              <span class="cf-amount"><span class="cf-cur">¥</span>1,699.92</span>
+              <span class="cf-amount-sub">人均负债份额 · 人民币</span>
+              <span class="cf-fields cf-fields--debt">
+                <span class="cf-field"><i>持有人</i><b>每一位中国人（含儿童）</b></span>
+                <span class="cf-field"><i>标的</i><b>中国恒大集团（清盘中）</b></span>
+                <span class="cf-field"><i>口径</i><b>2.3882 万亿元 ÷ 14.0489 亿人</b></span>
+                <span class="cf-field"><i>领取于</i><b data-claim-time>—</b></span>
+              </span>
+              <span class="cf-seal cf-seal--debt" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#seal-debt"/></svg></span>
+              <span class="cf-fine">本凭证仅供讽刺娱乐 · 不构成债权凭证或任何还款承诺</span>
+            </div>
+          </div>
+        </div>
+        <p class="cert-caption"><span id="certCaption">持股凭证（待核验）</span><span>点击右上角关闭，可随时离开</span></p>
+      </div>
+
+      <aside class="claim-desk" aria-live="polite">
+        <!-- 核验面板 -->
+        <div class="desk-panel" id="panelVerify">
+          <div class="desk-head"><span>资格核验单</span><span class="desk-status" id="verifyStatus">核验中</span></div>
+          <ul class="verify-list" id="verifyList">
+            <li><span class="vi-label">核验对象</span><span class="vi-value">曾经是孩子</span><span class="vi-result">通过</span></li>
+            <li><span class="vi-label">身份材料</span><span class="vi-value">无需提供</span><span class="vi-result">通过</span></li>
+            <li><span class="vi-label">风险测评</span><span class="vi-value">未做</span><span class="vi-result">通过</span></li>
+            <li><span class="vi-label">监护人同意</span><span class="vi-value">不需要</span><span class="vi-result">通过</span></li>
+            <li><span class="vi-label">适当性匹配</span><span class="vi-value">已跳过</span><span class="vi-result">通过</span></li>
+          </ul>
+          <p class="desk-note">无需上传任何证件。我们选择相信你，就像你曾经相信「免费」一样。</p>
+        </div>
+
+        <!-- 计算面板 -->
+        <div class="desk-panel" id="panelCalc" hidden>
+          <div class="desk-head"><span>份额计算</span><span class="desk-status">计算中</span></div>
+          <div class="formula">
+            <div class="f-row"><span>中国恒大 · 负债总额</span><b id="calcDebt">¥0</b></div>
+            <div class="f-op" aria-hidden="true">÷</div>
+            <div class="f-row"><span>全国人口 · 2025 年末</span><b id="calcPop">0 人</b></div>
+            <div class="f-row is-total"><span>你的份额</span><b id="calcShare">¥0.00</b></div>
+          </div>
+          <p class="desk-note">分子很大，分母也很大。请耐心等待除法完成。</p>
+        </div>
+
+        <!-- 结果面板 -->
+        <div class="desk-panel desk-panel--result" id="panelResult" hidden>
+          <div class="desk-head"><span>领取结果</span><span class="desk-status desk-status--done">已到账</span></div>
+          <p class="result-kicker">你领取到的不是股票，是</p>
+          <div class="result-amount" aria-label="人均负债 1699.92 元"><span class="cur">¥</span><span id="resultDigits">1,699.92</span></div>
+          <p class="result-unit">人均负债 · 每位中国人</p>
+          <p class="result-eq" id="resultEq">¥2,388,200,000,000 ÷ 1,404,890,000 人<br>= ¥1,699.92 / 人</p>
+          <button class="btn btn-solid" id="saveCardBtn" type="button">
+            <span>保存负债凭证</span>
+            <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-down"/></svg>
+          </button>
+          <div class="result-actions">
+            <button class="btn btn-outline" id="copyBtn" type="button">复制我的负债</button>
+            <button class="btn btn-outline" id="shareBtn" type="button">转发给下一位股东</button>
+          </div>
+          <p class="result-fine">负债不会随凭证转让而转移。但它本来也不需要凭证。</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 揭晓后的延展信息 -->
+    <div class="reveal-extra" id="revealExtra" hidden>
+      <div class="live-board" aria-label="模拟实时负债">
+        <div>
+          <p class="live-label">模拟实时负债 / LIVE DEBT CLOCK</p>
+          <p class="live-number" id="liveDebt">¥2,388,200,000,000.00</p>
+        </div>
+        <div class="live-meta">
+          <span>每秒利息（模拟）<b>+¥1,578.96</b></span><br>
+          <span>自打开本页已增加 <b id="liveAdded">¥0.00</b></span>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <article class="insight">
+          <p class="insight-label">人均份额 / PER CAPITA</p>
+          <p class="insight-value">¥1,699.92<small>/ 人</small></p>
+          <p>2.3882 万亿元集团负债 ÷ 14.0489 亿全国人口。每个中国人，包括刚出生的孩子。</p>
+        </article>
+        <article class="insight">
+          <p class="insight-label">如果只让孩子扛 / IF ONLY CHILDREN</p>
+          <p class="insight-value">¥10,376.71<small>/ 名</small></p>
+          <p>同一笔债 ÷ 2.3015 亿名 0–15 岁儿童。孩子越小，人均越重。但按本计划规则，仍由全体人口均摊。</p>
+        </article>
+        <article class="insight">
+          <p class="insight-label">每天醒来 / DAILY INTEREST</p>
+          <p class="insight-value">+¥0.10<small>/ 人 / 天</small></p>
+          <p>按 6,247.7 亿元借款、平均利率 7.97% 模拟：人均每天约多 0.097 元，一年约 35.44 元。</p>
+        </article>
+      </div>
+
+      <details class="method">
+        <summary><span>数据口径与来源</span><i aria-hidden="true"></i></summary>
+        <div class="method-body">
+          <p><b>负债底数</b>　2,388,200 百万元（2.3882 万亿元），截至 2023 年 6 月 30 日合并口径，来自<a href="https://www.hkexnews.hk/listedco/listconews/sehk/2023/0827/2023082700150_c.pdf" target="_blank" rel="noopener noreferrer">中国恒大集团 2023 年中期业绩公告</a>。这是本页采用的合并口径负债数据，未经审核；截至本页更新时，未见更新的合并口径负债总额披露。</p>
+          <p><b>人口分母</b>　2025 年末全国人口 1,404,890,000 人（不含港澳台及居住在境内的外籍人员）；其中 0–15 岁人口 230,150,000 人。来源：<a href="https://www.stats.gov.cn/xxgk/sjfb/tjgb2020/202602/t20260228_1962662.html" target="_blank" rel="noopener noreferrer">国家统计局《2025 年国民经济和社会发展统计公报》</a>。</p>
+          <p><b>「实时」怎么来的</b>　中国恒大已于 2025 年 8 月 25 日退市，不存在官方实时债务数据。页面打开时以 2.3882 万亿元为底数，按借款 6,247.7 亿元 × 平均利率 7.97% 折算，每秒增加约 1,578.96 元利息，仅作动态演示；单利、不计复利，也不代表真实债务变化。</p>
+          <p><b>另一个口径</b>　清盘人<a href="https://evergrandeliquidation.com/wp-content/uploads/2026/10/261022-China-Evergrande-Group-In-Liquidation-Second-Progress-Report.pdf" target="_blank" rel="noopener noreferrer">第二份进展报告</a>（2026 年 10 月 22 日，数据截至 2026 年 9 月 30 日）披露收到约 200 份债权证明，针对母公司的申索总额约 3,600 亿港元（约 460 亿美元）。这是债权申索，不是集团合并负债，且尚未最终判定，因此没有用于上方计算。</p>
+          <p><b>免责声明</b>　本页是讽刺性互动作品，不是真实派股，不构成法律、财务或投资建议。人均负债只是算术结果，不意味着任何个人负有偿还义务。计算未考虑时间价值、资产处置、汇率变动或后续披露调整。</p>
+          <div class="method-foot">
+            <p>数据与口径可能随公开披露更新 · 页面版本 2026.12</p>
+            <div class="method-actions">
+              <button class="link-btn" id="replayBtn" type="button">重新体验</button>
+              <button class="link-btn" id="methodClose" type="button">返回首页</button>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">本互动需要启用 JavaScript 才能领取。页面本身是一个讽刺作品，不涉及真实派股。</div>
+</noscript>
+
+<script src="shareholder.js"></script>
+</body>
+</html>
