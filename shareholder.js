@@ -119,7 +119,8 @@
     pageStart: (window.performance && performance.now) ? performance.now() : Date.now(),
     liveTimer: 0,
     soundOn: true,
-    audioFade: 0
+    audioFade: 0,
+    audioWarm: false
   };
 
   var COPY = {
@@ -409,8 +410,15 @@
     }
     state.audioFade = requestAnimationFrame(step);
   }
+  // 音频默认 preload="none"，不拖慢首屏；鼠标悬停 / 按下 / 聚焦领取入口时才开始加载
+  function warmClaimAudio() {
+    if (!audio || state.audioWarm) return;
+    state.audioWarm = true;
+    try { audio.load(); } catch (e) { /* ignore */ }
+  }
   function startClaimAudio() {
     if (!audio || !state.soundOn) { syncSoundUI(); return; }
+    warmClaimAudio();
     audio.muted = false;
     stopAudioFade();
     try {
@@ -946,6 +954,13 @@
       audio.addEventListener('pause', syncSoundUI);
       audio.addEventListener('error', syncSoundUI);
     }
+    // 预热点：指向或触碰领取入口时提前加载配乐（不播放）
+    ['pointerover', 'pointerdown', 'touchstart', 'focusin'].forEach(function (evt) {
+      document.addEventListener(evt, function (ev) {
+        var t = ev.target && ev.target.closest ? ev.target.closest('[data-claim]') : null;
+        if (t) warmClaimAudio();
+      }, { capture: true, passive: true });
+    });
     if (skipFlow) skipFlow.addEventListener('click', jumpToResult);
     if (methodClose) methodClose.addEventListener('click', closeClaim);
     if (replayBtn) replayBtn.addEventListener('click', replay);

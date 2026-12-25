@@ -37,19 +37,24 @@ for (const text of ['prefers-reduced-motion:reduce', '.claim.is-open', '.cert--c
   if (!CSS.includes(text)) fail('css 缺少: ' + text);
 }
 // 配乐与虚化背景图
-assert(/<audio id="claimAudio" src="resource\/shareholder-bgm\.mp3" loop preload="auto"/.test(HTML), '音频标签接线');
+assert(/<audio id="claimAudio" src="resource\/shareholder-bgm\.mp3" loop preload="none"/.test(HTML), '音频标签接线（默认不预加载）');
 assert(HTML.includes('class="claim-photo"'), '背景图层存在');
 assert(HTML.includes('id="soundToggle"'), '音乐开关存在');
 assert(HTML.includes('<use href="#icon-sound"/>'), '扬声器图标存在');
 assert(HTML.includes('https://www.bilibili.com/video/BV1MmyaziEkG/'), '配乐来源标注');
-for (const f of ['resource/shareholder-bgm.mp3', 'resource/xujiayin.png']) {
+// 资源体积：首屏只加载约 38KB 的背景图；配乐 64kbps 约 1.8MB 且延迟到悬停/点击时再加载
+for (const [f, min, max] of [['resource/shareholder-bgm.mp3', 1000000, 2000000], ['resource/xujiayin.webp', 10000, 60000]]) {
   const st = fs.existsSync(join(root, f)) ? fs.statSync(join(root, f)) : null;
-  assert(st && st.size > 100000, '资源文件存在且非空: ' + f);
+  assert(st && st.size >= min && st.size <= max, `资源文件大小合理: ${f} = ${st && st.size}`);
 }
-for (const text of ['.claim-photo', 'resource/xujiayin.png', '.claim.is-open .claim-photo', 'filter:blur(', 'transition:opacity 2.4s', '.claim-sound[aria-pressed="false"]']) {
+assert(!fs.existsSync(join(root, 'resource/xujiayin.png')), '未优化的 xujiayin.png 已移除');
+for (const [name, text] of [['html', HTML], ['css', CSS], ['js', JS]]) {
+  assert(!text.includes('xujiayin.png'), `${name} 仍引用未压缩的 xujiayin.png`);
+}
+for (const text of ['.claim-photo', 'resource/xujiayin.webp', '.claim.is-open .claim-photo', 'filter:blur(', 'transition:opacity 2.2s', '.claim-sound[aria-pressed="false"]']) {
   if (!CSS.includes(text)) fail('css 缺少配乐/背景样式: ' + text);
 }
-for (const text of ['startClaimAudio', 'pauseClaimAudio', 'restartClaimAudio', 'toggleSound', 'audio.play()']) {
+for (const text of ['startClaimAudio', 'pauseClaimAudio', 'restartClaimAudio', 'toggleSound', 'audio.play()', 'warmClaimAudio', 'audio.load()']) {
   if (!JS.includes(text)) fail('js 缺少音频逻辑: ' + text);
 }
 // 无 Emoji
@@ -100,7 +105,7 @@ function makeDom({ url = 'http://localhost/shareholder.html', preStore = null } 
   const clipboard = [];
   const downloads = [];
   const ctxOps = [];
-  const media = { play: 0, pause: 0, option: 'default' };
+  const media = { play: 0, pause: 0, load: 0, option: 'default' };
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push('jsdomError: ' + e.message));
   vc.on('error', (...a) => errors.push('console.error: ' + a.join(' ')));
@@ -129,6 +134,7 @@ function makeDom({ url = 'http://localhost/shareholder.html', preStore = null } 
         this.dispatchEvent(new window.Event('play'));
         return Promise.resolve();
       };
+      window.HTMLMediaElement.prototype.load = function () { media.load += 1; };
       window.HTMLMediaElement.prototype.pause = function () {
         media.pause += 1;
         Object.defineProperty(this, 'paused', { configurable: true, value: true });
@@ -190,9 +196,22 @@ async function run() {
     assert(!$('#claimDock').classList.contains('is-visible'), '初始无悬浮条');
     assert($('#resetClaim').hidden, '初始无清除按钮');
 
+    // 配乐默认不加载；指向领取入口时才预热
+    const audioEl = $('#claimAudio');
+    assert(audioEl.getAttribute('preload') === 'none', '音频默认 preload=none');
+    assert(env.media.load === 0, '首屏不加载音频');
+    $('.hero-cta [data-claim]').dispatchEvent(new w.Event('pointerover', { bubbles: true }));
+    assert(env.media.load === 1, '指向领取入口时预热音频，当前: ' + env.media.load);
+
     // 点击首屏 CTA
     $('.hero-cta [data-claim]').click();
     assert(claim.classList.contains('is-open'), '点击后浮层打开');
+    assert(env.media.play === 1 && !audioEl.paused, '点击领取即播放配乐');
+    assert($('#soundToggle').getAttribute('aria-pressed') === 'true', '音乐开关显示为开');
+    $('#soundToggle').click();
+    assert(audioEl.paused && $('#soundToggle').getAttribute('aria-pressed') === 'false', '点击开关暂停配乐');
+    $('#soundToggle').click();
+    assert(!audioEl.paused && env.media.play === 2 && $('#soundToggle').getAttribute('aria-pressed') === 'true', '再次点击恢复配乐');
     assert(claim.getAttribute('aria-hidden') === 'false', '浮层 aria-hidden=false');
     assert(w.document.documentElement.classList.contains('claim-open'), '滚动锁定 class');
     assert($('#page').hasAttribute('inert'), '背景 inert');
@@ -259,11 +278,14 @@ async function run() {
     assert(!w.document.documentElement.classList.contains('claim-open'), '解除滚动锁定');
     assert(!$('#page').hasAttribute('inert'), '解除背景 inert');
     assert(api.getState().phase === 'idle', '关闭后 phase=idle');
+    assert(audioEl.paused, '关闭浮层暂停配乐');
 
     // 再打开：直接到结果，且复用同一编号/时间（不重新随机）
     const prevSerial = st.current.serial, prevTs = st.current.ts;
     $('.nav-cta').click();
     assert(claim.classList.contains('is-open'), '再次打开');
+    assert(!audioEl.paused && env.media.play === 3, '再次打开恢复配乐');
+    assert(env.media.load === 1, '音频只加载一次');
     assert(api.getState().phase === 'result', '已领取直接进入结果');
     assert($('#panelResult').hidden === false, '直接显示结果');
     assert(api.getState().current.serial === prevSerial && api.getState().current.ts === prevTs, '复用已保存的编号与时间');

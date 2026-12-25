@@ -1101,20 +1101,20 @@ body.has-claim .footer{padding-bottom:104px;}
   transition:opacity .4s var(--ease),visibility .4s;
 }
 .claim.is-open{opacity:1;visibility:visible;pointer-events:auto;}
-/* 点击领取后淡入的戏仿背景图：虚化 50% 的视觉处理（半径约取源图短边的 1/18，叠暗角与底色） */
+/* 点击领取后淡入的戏仿背景图：整图虚化，四周轻压暗以保证前景可读（图为 960px WebP，约 38KB） */
 .claim-photo{
   position:fixed;
-  inset:-70px;
+  inset:-56px;
   z-index:0;
-  background:url("resource/xujiayin.png") center 30%/cover no-repeat;
-  filter:blur(clamp(10px,1.15vw,18px)) saturate(.94) brightness(.96);
+  background:url("resource/xujiayin.webp") center 28%/cover no-repeat;
+  filter:blur(clamp(8px,.85vw,13px)) saturate(.98) brightness(1.03);
   opacity:0;
-  transform:scale(1.08);
-  transition:opacity 2.4s var(--ease),transform 3.6s var(--ease);
+  transform:scale(1.07);
+  transition:opacity 2.2s var(--ease),transform 3.4s var(--ease);
   pointer-events:none;
   will-change:opacity,transform;
 }
-.claim.is-open .claim-photo{opacity:.88;transform:scale(1);}
+.claim.is-open .claim-photo{opacity:1;transform:scale(1);}
 .claim::before{
   content:"";
   position:fixed;
@@ -1132,7 +1132,9 @@ body.has-claim .footer{padding-bottom:104px;}
   position:fixed;
   inset:0;
   z-index:1;
-  background:linear-gradient(180deg,rgba(6,23,20,.74) 0%,rgba(6,23,20,.3) 28%,rgba(6,23,20,.36) 64%,rgba(6,23,20,.8) 100%);
+  background:
+    radial-gradient(620px 360px at 20% 24%,rgba(6,23,20,.6) 0%,rgba(6,23,20,0) 72%),
+    linear-gradient(180deg,rgba(6,23,20,.6) 0%,rgba(6,23,20,.12) 18%,rgba(6,23,20,.14) 55%,rgba(6,23,20,.68) 100%);
   pointer-events:none;
 }
 .claim-top{
@@ -1630,7 +1632,12 @@ body.has-claim .footer{padding-bottom:104px;}
   .claim-skip{padding:8px 4px;font-size:11.5px;}
   .claim-close{padding:8px 10px;font-size:11.5px;}
   .claim-close span{display:none;}
-  .claim-photo{filter:blur(11px) saturate(.94) brightness(.96);background-position:center 24%;}
+  .claim-photo{inset:-230px -56px 0;filter:blur(8px) saturate(.98) brightness(1.03);background-position:center top;}
+  .claim::after{
+    background:
+      radial-gradient(420px 320px at 30% 27%,rgba(6,23,20,.68) 0%,rgba(6,23,20,0) 74%),
+      linear-gradient(180deg,rgba(6,23,20,.56) 0%,rgba(6,23,20,.18) 30%,rgba(6,23,20,.22) 55%,rgba(6,23,20,.72) 100%);
+  }
   .claim-scroll{padding:16px 16px 58px;}
   .claim-heading h2{font-size:clamp(1.9rem,8.6vw,2.8rem);}
   .claim-lead{font-size:14px;margin-top:14px;}
