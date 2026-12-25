@@ -36,6 +36,22 @@ assert(!/@import|url\(\s*["']?https?:/.test(CSS), 'CSS 不引用外部资源');
 for (const text of ['prefers-reduced-motion:reduce', '.claim.is-open', '.cert--claim.flipped', '.claim-dock.is-visible', '.verify-list li.on']) {
   if (!CSS.includes(text)) fail('css 缺少: ' + text);
 }
+// 配乐与虚化背景图
+assert(/<audio id="claimAudio" src="resource\/shareholder-bgm\.mp3" loop preload="auto"/.test(HTML), '音频标签接线');
+assert(HTML.includes('class="claim-photo"'), '背景图层存在');
+assert(HTML.includes('id="soundToggle"'), '音乐开关存在');
+assert(HTML.includes('<use href="#icon-sound"/>'), '扬声器图标存在');
+assert(HTML.includes('https://www.bilibili.com/video/BV1MmyaziEkG/'), '配乐来源标注');
+for (const f of ['resource/shareholder-bgm.mp3', 'resource/xujiayin.png']) {
+  const st = fs.existsSync(join(root, f)) ? fs.statSync(join(root, f)) : null;
+  assert(st && st.size > 100000, '资源文件存在且非空: ' + f);
+}
+for (const text of ['.claim-photo', 'resource/xujiayin.png', '.claim.is-open .claim-photo', 'filter:blur(', 'transition:opacity 2.4s', '.claim-sound[aria-pressed="false"]']) {
+  if (!CSS.includes(text)) fail('css 缺少配乐/背景样式: ' + text);
+}
+for (const text of ['startClaimAudio', 'pauseClaimAudio', 'restartClaimAudio', 'toggleSound', 'audio.play()']) {
+  if (!JS.includes(text)) fail('js 缺少音频逻辑: ' + text);
+}
 // 无 Emoji
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/u;
 for (const [name, text] of [['shareholder.html', HTML], ['shareholder.css', CSS], ['shareholder.js', JS]]) {
@@ -84,6 +100,7 @@ function makeDom({ url = 'http://localhost/shareholder.html', preStore = null } 
   const clipboard = [];
   const downloads = [];
   const ctxOps = [];
+  const media = { play: 0, pause: 0, option: 'default' };
   const vc = new VirtualConsole();
   vc.on('jsdomError', (e) => errors.push('jsdomError: ' + e.message));
   vc.on('error', (...a) => errors.push('console.error: ' + a.join(' ')));
@@ -104,6 +121,24 @@ function makeDom({ url = 'http://localhost/shareholder.html', preStore = null } 
       });
       Object.defineProperty(window.navigator, 'share', { configurable: true, value: undefined });
       window.HTMLElement.prototype.scrollIntoView = function () {};
+      // 模拟 HTMLMediaElement：jsdom 不实现 play/pause
+      window.HTMLMediaElement.prototype.play = function () {
+        media.play += 1;
+        if (media.option === 'reject') return Promise.reject(new Error('NotAllowedError'));
+        Object.defineProperty(this, 'paused', { configurable: true, value: false });
+        this.dispatchEvent(new window.Event('play'));
+        return Promise.resolve();
+      };
+      window.HTMLMediaElement.prototype.pause = function () {
+        media.pause += 1;
+        Object.defineProperty(this, 'paused', { configurable: true, value: true });
+        this.dispatchEvent(new window.Event('pause'));
+      };
+      Object.defineProperty(window.HTMLMediaElement.prototype, 'currentTime', {
+        configurable: true,
+        get() { return this.__ct || 0; },
+        set(v) { this.__ct = v; }
+      });
       window.HTMLAnchorElement.prototype.click = function () {
         downloads.push({ download: this.download, href: this.href });
       };
@@ -131,7 +166,7 @@ function makeDom({ url = 'http://localhost/shareholder.html', preStore = null } 
   });
   const w = dom.window;
   if (preStore) w.localStorage.setItem(STORE_KEY, JSON.stringify(preStore));
-  return { dom, w, errors, clipboard, downloads, ctxOps, $: (sel) => w.document.querySelector(sel), $$: (sel) => [...w.document.querySelectorAll(sel)] };
+  return { dom, w, errors, clipboard, downloads, ctxOps, media, $: (sel) => w.document.querySelector(sel), $$: (sel) => [...w.document.querySelectorAll(sel)] };
 }
 
 async function run() {

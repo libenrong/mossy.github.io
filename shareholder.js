@@ -105,6 +105,8 @@
   var shareBtn = $('#shareBtn');
   var replayBtn = $('#replayBtn');
   var methodClose = $('#methodClose');
+  var audio = $('#claimAudio');
+  var soundToggle = $('#soundToggle');
 
   /* ---------- 状态 ---------- */
   var state = {
@@ -115,7 +117,9 @@
     raf: 0,
     opener: null,
     pageStart: (window.performance && performance.now) ? performance.now() : Date.now(),
-    liveTimer: 0
+    liveTimer: 0,
+    soundOn: true,
+    audioFade: 0
   };
 
   var COPY = {
@@ -374,6 +378,78 @@
     reveal({ persist: true });
   }
 
+  /* ---------- 领取配乐（点击领取时同帧触发播放，符合自动播放策略） ---------- */
+  var AUDIO_VOL = 0.55;
+  function syncSoundUI() {
+    if (!soundToggle) return;
+    var on = !!(audio && state.soundOn && !audio.paused && !audio.muted);
+    soundToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    soundToggle.setAttribute('aria-label', on ? '关闭背景音乐' : '开启背景音乐');
+    soundToggle.title = on ? '背景音乐：开（点击关闭）' : '背景音乐：关（点击开启）';
+  }
+  function stopAudioFade() {
+    if (state.audioFade) { cancelAnimationFrame(state.audioFade); state.audioFade = 0; }
+  }
+  function fadeAudioIn() {
+    if (!audio) return;
+    stopAudioFade();
+    if (reducedMotion) { audio.volume = AUDIO_VOL; return; }
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var dur = 1100;
+    audio.volume = 0.02;
+    function step(now) {
+      var p = clamp((now - t0) / dur, 0, 1);
+      audio.volume = Math.max(0.02, AUDIO_VOL * p);
+      if (p < 1) {
+        state.audioFade = requestAnimationFrame(step);
+      } else {
+        audio.volume = AUDIO_VOL;
+        state.audioFade = 0;
+      }
+    }
+    state.audioFade = requestAnimationFrame(step);
+  }
+  function startClaimAudio() {
+    if (!audio || !state.soundOn) { syncSoundUI(); return; }
+    audio.muted = false;
+    stopAudioFade();
+    try {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () { stopAudioFade(); syncSoundUI(); });
+      }
+      fadeAudioIn();
+    } catch (e) { /* 不支持播放时静默 */ }
+    syncSoundUI();
+  }
+  function pauseClaimAudio() {
+    stopAudioFade();
+    if (audio && !audio.paused) {
+      try { audio.pause(); } catch (e) { /* ignore */ }
+    }
+    syncSoundUI();
+  }
+  function restartClaimAudio() {
+    stopAudioFade();
+    if (audio) {
+      try { audio.currentTime = 0; } catch (e) { /* ignore */ }
+    }
+    startClaimAudio();
+  }
+  function toggleSound() {
+    if (!audio) return;
+    if (state.soundOn && !audio.paused) {
+      state.soundOn = false;
+      audio.muted = true;
+      stopAudioFade();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      syncSoundUI();
+    } else {
+      state.soundOn = true;
+      startClaimAudio();
+    }
+  }
+
   /* ---------- 打开 / 关闭浮层 ---------- */
   var focusableSel = 'a[href],button:not([disabled]),summary,input,select,textarea,[tabindex]:not([tabindex="-1"])';
   function getFocusable() {
@@ -387,6 +463,8 @@
     opts = opts || {};
     if (state.phase !== 'idle') return;
     state.opener = document.activeElement;
+    // 必须在点击事件的同步调用栈里 play()，否则会被浏览器自动播放策略拦截
+    startClaimAudio();
     if (!claim.classList.contains('is-open')) {
       claim.classList.add('is-open');
       claim.setAttribute('aria-hidden', 'false');
@@ -422,6 +500,7 @@
 
   function closeClaim() {
     if (!claim.classList.contains('is-open')) return;
+    pauseClaimAudio();
     clearTimers();
     claimCert.classList.remove('scanning');
     state.phase = 'idle';
@@ -811,6 +890,7 @@
   function replay() {
     if (state.phase === 'verify' || state.phase === 'calc') return;
     startVerify();
+    restartClaimAudio();
     if (claimScroll) claimScroll.scrollTop = 0;
     if (claim) claim.scrollTop = 0;
   }
@@ -828,6 +908,9 @@
       state.phase = 'verify';
       skipFlow.hidden = false;
       startVerify();
+      restartClaimAudio();
+    } else if (audio) {
+      try { audio.currentTime = 0; } catch (e) { /* ignore */ }
     }
     toast('已清除领取记录，可以重新领取');
   }
@@ -857,6 +940,12 @@
     });
 
     if (claimClose) claimClose.addEventListener('click', closeClaim);
+    if (soundToggle) soundToggle.addEventListener('click', toggleSound);
+    if (audio) {
+      audio.addEventListener('play', syncSoundUI);
+      audio.addEventListener('pause', syncSoundUI);
+      audio.addEventListener('error', syncSoundUI);
+    }
     if (skipFlow) skipFlow.addEventListener('click', jumpToResult);
     if (methodClose) methodClose.addEventListener('click', closeClaim);
     if (replayBtn) replayBtn.addEventListener('click', replay);
@@ -913,6 +1002,7 @@
     initTilt();
     bind();
     applyClaimedUI(state.claimed);
+    syncSoundUI();
     if (!state.claimed) {
       serialNodes.forEach(function (el) { el.textContent = SERIAL_PLACEHOLDER; });
     }
@@ -935,6 +1025,7 @@
     startVerify: startVerify, startCalc: startCalc, resetClaim: resetClaim, replay: replay,
     saveCard: saveCard, drawCard: drawCard, buildShareText: buildShareText,
     copyResult: copyResult, shareResult: shareResult,
-    getState: function () { return { phase: state.phase, claimed: state.claimed, current: state.current }; }
+    toggleSound: toggleSound, startClaimAudio: startClaimAudio, pauseClaimAudio: pauseClaimAudio,
+    getState: function () { return { phase: state.phase, claimed: state.claimed, current: state.current, soundOn: state.soundOn }; }
   };
 })();

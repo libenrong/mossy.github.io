@@ -29,6 +29,11 @@
     <symbol id="icon-close" viewBox="0 0 24 24">
       <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
     </symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24">
+      <path d="M4 9.5h3.2L11.5 6v12L7.2 14.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path class="wave" d="M14.6 9.2a4 4 0 0 1 0 5.6M17.2 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path class="slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
     <symbol id="seal-share" viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
       <circle cx="100" cy="100" r="86" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -292,6 +297,7 @@
 
 <!-- 领取浮层：核验 → 计算 → 揭晓 -->
 <section class="claim" id="claim" role="dialog" aria-modal="true" aria-labelledby="claimTitle" aria-hidden="true">
+  <div class="claim-photo" aria-hidden="true"></div>
   <header class="claim-top">
     <div class="claim-brand">
       <svg class="brand-coin" viewBox="0 0 40 40" aria-hidden="true"><use href="#icon-coin"/></svg>
@@ -303,6 +309,10 @@
       <span class="p-step" data-step="3"><b>03</b><span>领取结果</span></span>
     </div>
     <div class="claim-top-actions">
+      <button class="claim-sound" id="soundToggle" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="背景音乐">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-sound"/></svg>
+        <span>音乐</span>
+      </button>
       <button class="claim-skip" id="skipFlow" type="button">跳过演示</button>
       <button class="claim-close" id="claimClose" type="button" aria-label="返回首页">
         <span>返回</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-close"/></svg>
@@ -447,6 +457,7 @@
           <p><b>人口分母</b>　2025 年末全国人口 1,404,890,000 人（不含港澳台及居住在境内的外籍人员）；其中 0–15 岁人口 230,150,000 人。来源：<a href="https://www.stats.gov.cn/xxgk/sjfb/tjgb2020/202602/t20260228_1962662.html" target="_blank" rel="noopener noreferrer">国家统计局《2025 年国民经济和社会发展统计公报》</a>。</p>
           <p><b>「实时」怎么来的</b>　中国恒大已于 2025 年 8 月 25 日退市，不存在官方实时债务数据。页面打开时以 2.3882 万亿元为底数，按借款 6,247.7 亿元 × 平均利率 7.97% 折算，每秒增加约 1,578.96 元利息，仅作动态演示；单利、不计复利，也不代表真实债务变化。</p>
           <p><b>另一个口径</b>　清盘人<a href="https://evergrandeliquidation.com/wp-content/uploads/2026/10/261022-China-Evergrande-Group-In-Liquidation-Second-Progress-Report.pdf" target="_blank" rel="noopener noreferrer">第二份进展报告</a>（2026 年 10 月 22 日，数据截至 2026 年 9 月 30 日）披露收到约 200 份债权证明，针对母公司的申索总额约 3,600 亿港元（约 460 亿美元）。这是债权申索，不是集团合并负债，且尚未最终判定，因此没有用于上方计算。</p>
+          <p><b>配乐与配图</b>　背景音乐截取自 Bilibili 视频<a href="https://www.bilibili.com/video/BV1MmyaziEkG/" target="_blank" rel="noopener noreferrer">《循环歌曲｜〈朋友的酒·司凤版〉》</a>（BV1MmyaziEkG）的循环片段，仅作戏仿配乐，版权归原作者所有；虚化背景图为网络流传的「空城计」戏仿图，仅作讽刺配图，与页面数据无关。</p>
           <p><b>免责声明</b>　本页是讽刺性互动作品，不是真实派股，不构成法律、财务或投资建议。人均负债只是算术结果，不意味着任何个人负有偿还义务。计算未考虑时间价值、资产处置、汇率变动或后续披露调整。</p>
           <div class="method-foot">
             <p>数据与口径可能随公开披露更新 · 页面版本 2026.12</p>
@@ -462,6 +473,8 @@
 </section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="claimAudio" src="resource/shareholder-bgm.mp3" loop preload="auto" aria-hidden="true"></audio>
 
 <noscript>
   <div class="noscript">本互动需要启用 JavaScript 才能领取。页面本身是一个讽刺作品，不涉及真实派股。</div>
